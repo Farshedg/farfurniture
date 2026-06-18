@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarFurniture — Furniture that feels like home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f4f0;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6b6a65;
+      --text-tertiary: #9b9a96;
+      --border-light: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.2);
+      --accent: #1a1a1a;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #1c1c1a;
+        --bg-secondary: #252522;
+        --text-primary: #f0ede8;
+        --text-secondary: #9b9a96;
+        --text-tertiary: #6b6a65;
+        --border-light: rgba(255,255,255,0.1);
+        --border-mid: rgba(255,255,255,0.2);
+        --accent: #f0ede8;
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      border-bottom: 0.5px solid var(--border-light);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo { font-size: 20px; font-weight: 500; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; cursor: pointer; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 0.5px solid var(--border-mid);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: var(--bg-secondary); }
+
+    .cart-wrap { position: relative; }
+    .cart-badge {
+      position: absolute;
+      top: -6px; right: -6px;
+      background: #D85A30;
+      color: white;
+      border-radius: 50%;
+      width: 16px; height: 16px;
+      font-size: 10px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2rem;
+      text-align: center;
+      background: var(--bg-secondary);
+    }
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -1.5px;
+    }
+    .hero p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 440px;
+      margin: 0 auto 2rem;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; }
+    .hero-actions .btn-primary,
+    .hero-actions .btn-outline { padding: 11px 28px; font-size: 15px; }
+
+    /* SECTION */
+    .section { padding: 3rem 2rem; }
+    .section-title { font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+    .section-sub { font-size: 14px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+
+    /* CATEGORIES */
+    .categories { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 1.5rem; }
+    .cat-chip {
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 0.5px solid var(--border-light);
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .cat-chip:hover { border-color: var(--border-mid); color: var(--text-primary); }
+    .cat-chip.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+
+    /* PRODUCTS */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.15s;
+    }
+    .product-card:hover { border-color: var(--border-mid); }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      background: var(--bg-secondary);
+    }
+    .product-info { padding: 12px; }
+    .product-name { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .product-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.5; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .product-price { font-size: 15px; font-weight: 500; }
+    .add-btn {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border: none;
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      line-height: 1;
+      transition: opacity 0.15s;
+    }
+    .add-btn:hover { opacity: 0.75; }
+
+    /* BANNER */
+    .banner {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 2rem 3rem;
+      border: 0.5px solid var(--border-light);
+    }
+    .banner h2 { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+    .banner p { font-size: 14px; color: var(--text-secondary); }
+
+    /* PERKS */
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+    }
+    .perk-card {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 0.5px solid var(--border-light);
+    }
+    .perk-card i { font-size: 24px; display: block; margin-bottom: 12px; color: var(--text-secondary); }
+    .perk-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .perk-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border-light);
+      padding: 2.5rem 2rem;
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .footer-col h4 { font-size: 13px; font-weight: 500; margin-bottom: 12px; }
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .footer-col a:hover { color: var(--text-primary); }
+    .footer-col p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    .footer-bottom {
+      border-top: 0.5px solid var(--border-light);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { font-size: 12px; color: var(--text-tertiary); }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border-mid);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      font-size: 13px;
+      display: none;
+      z-index: 999;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0.75rem 1rem; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 32px; }
+      .hero { padding: 3rem 1rem; }
+      .section { padding: 2rem 1rem; }
+      .banner { flex-direction: column; gap: 1rem; margin: 0 1rem 2rem; text-align: center; }
+      footer { grid-template-columns: 1fr 1fr; padding: 2rem 1rem; }
+      .footer-bottom { flex-direction: column; gap: 4px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">FarFurniture</div>
+  <div class="nav-links">
+    <a href="#shop">Shop</a>
+    <a href="#perks">Rooms</a>
+    <a href="#">Sale</a>
+    <a href="#footer">About</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-outline" style="padding:8px 10px;" aria-label="Search">
+      <i class="ti ti-search"></i>
+    </button>
+    <div class="cart-wrap">
+      <button class="btn-outline" style="padding:8px 10px;" aria-label="Cart" id="cart-btn">
+        <i class="ti ti-shopping-cart"></i>
+      </button>
+      <span class="cart-badge" id="cart-count" aria-live="polite">0</span>
+    </div>
+    <button class="btn-primary">Sign in</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>Furniture that<br>feels like home</h1>
+  <p>Thoughtfully designed pieces for every room. Built to last, priced to love.</p>
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop now</button>
+    <button class="btn-outline" onclick="document.getElementById('perks').scrollIntoView({behavior:'smooth'})">Learn more</button>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-title">Our collection</div>
+  <div class="section-sub">Handpicked pieces for every space</div>
+  <div class="categories" id="cats">
+    <button class="cat-chip active" onclick="filter('All', this)">All</button>
+    <button class="cat-chip" onclick="filter('Living room', this)">Living room</button>
+    <button class="cat-chip" onclick="filter('Bedroom', this)">Bedroom</button>
+    <button class="cat-chip" onclick="filter('Dining', this)">Dining</button>
+    <button class="cat-chip" onclick="filter('Office', this)">Office</button>
+  </div>
+  <div class="products-grid" id="grid"></div>
+</section>
+
+<div class="banner">
+  <div>
+    <h2>Free delivery on orders over $500</h2>
+    <p>White-glove in-room delivery available across Ontario</p>
+  </div>
+  <i class="ti ti-truck" style="font-size:48px; color:var(--text-secondary)" aria-hidden="true"></i>
+</div>
+
+<section class="section" id="perks" style="padding-top:0">
+  <div class="section-title">Why FarFurniture</div>
+  <div class="section-sub">The details that set us apart</div>
+  <div class="perks-grid">
+    <div class="perk-card">
+      <i class="ti ti-leaf" aria-hidden="true"></i>
+      <h3>Sustainably sourced</h3>
+      <p>Materials certified by the Forest Stewardship Council</p>
+    </div>
+    <div class="perk-card">
+      <i class="ti ti-shield-check" aria-hidden="true"></i>
+      <h3>10-year warranty</h3>
+      <p>Every piece backed by our decade-long quality guarantee</p>
+    </div>
+    <div class="perk-card">
+      <i class="ti ti-arrows-exchange" aria-hidden="true"></i>
+      <h3>60-day returns</h3>
+      <p>Not in love? Return it free, no questions asked</p>
+    </div>
+    <div class="perk-card">
+      <i class="ti ti-headset" aria-hidden="true"></i>
+      <h3>Expert support</h3>
+      <p>Interior design consultants available 7 days a week</p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="footer-col">
+    <div style="font-size:18px; font-weight:500; margin-bottom:12px">FarFurniture</div>
+    <p>Making spaces feel like home, one piece at a time. Based in Toronto, Ontario.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Shop</h4>
+    <a href="#">Living room</a>
+    <a href="#">Bedroom</a>
+    <a href="#">Dining</a>
+    <a href="#">Office</a>
+    <a href="#">Sale</a>
+  </div>
+  <div class="footer-col">
+    <h4>Help</h4>
+    <a href="#">Delivery info</a>
+    <a href="#">Returns</a>
+    <a href="#">Assembly</a>
+    <a href="#">Warranty</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="#">About us</a>
+    <a href="#">Careers</a>
+    <a href="#">Press</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <p>© 2026 FarFurniture. All rights reserved.</p>
+  <p>Toronto, Ontario 🍁</p>
+</div>
+
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+  const products = [
+    { id:1, name:"Linden sofa", desc:"3-seat, boucle fabric", price:1249, category:"Living room", icon:"🛋️" },
+    { id:2, name:"Harlow coffee table", desc:"Solid oak, natural finish", price:399, category:"Living room", icon:"🪵" },
+    { id:3, name:"Oslo bed frame", desc:"King, walnut veneer", price:899, category:"Bedroom", icon:"🛏️" },
+    { id:4, name:"Drift nightstand", desc:"2-drawer, matte white", price:229, category:"Bedroom", icon:"🗄️" },
+    { id:5, name:"Rowan dining table", desc:"6-seat, marble top", price:1599, category:"Dining", icon:"🍽️" },
+    { id:6, name:"Cleo dining chair", desc:"Set of 2, velvet seat", price:349, category:"Dining", icon:"🪑" },
+    { id:7, name:"Arc desk", desc:"Standing, motorized", price:749, category:"Office", icon:"🖥️" },
+    { id:8, name:"Haven bookshelf", desc:"5-tier, powder coated", price:449, category:"Living room", icon:"📚" },
+  ];
+
+  let cart = 0;
+
+  function render(filterCat) {
+    const grid = document.getElementById("grid");
+    const shown = filterCat === "All" ? products : products.filter(p => p.category === filterCat);
+    grid.innerHTML = shown.map(p => `
+      <div class="product-card">
+        <div class="product-img">${p.icon}</div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="product-footer">
+            <div class="product-price">$${p.price.toLocaleString()}</div>
+            <button class="add-btn" onclick="addToCart('${p.name}')" aria-label="Add ${p.name} to cart">+</button>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function filter(cat, el) {
+    document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    render(cat);
+  }
+
+  function addToCart(name) {
+    cart++;
+    const badge = document.getElementById("cart-count");
+    badge.textContent = cart;
+    badge.style.display = "flex";
+    const toast = document.getElementById("toast");
+    toast.textContent = "✓ " + name + " added to cart";
+    toast.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.style.display = "none", 2200);
+  }
+
+  render("All");
+</script>
+</body>
+</html>
